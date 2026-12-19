@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VICSTEIN · Machine learning & AI</title>
-<meta name="description" content="VICSTEIN builds machine learning and AI tools that turn confusing things into clear answers. Mathematics, University of Nigeria, Nsukka.">
+<meta name="description" content="VICSTEIN builds machine learning and AI tools that help people make sense of confusing things. Mathematics graduate, University of Nigeria, Nsukka.">
 <meta name="theme-color" content="#0b0709">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%234f7bff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@ body{min-height:100vh}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
-#track{height:1000vh;position:relative;z-index:0;pointer-events:none}
+#track{height:1100vh;position:relative;z-index:0;pointer-events:none}
 .ui{position:fixed;z-index:2;pointer-events:none}
 .ui a,.ui button{pointer-events:auto}
 /* top bar */
@@ -108,7 +108,7 @@ footer{margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap
 #snd[aria-pressed=true] i b{animation:eq 1s infinite ease-in-out}
 #snd[aria-pressed=true] i b:nth-child(2){animation-delay:.2s}#snd[aria-pressed=true] i b:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:3px}50%{height:10px}}
-#proj .n span{margin-left:10px;padding-left:10px;border-left:1px solid var(--line);text-transform:uppercase}
+#proj .n #pcat{margin-left:10px;padding-left:10px;border-left:1px solid var(--line);text-transform:uppercase}
 #pullHint{right:clamp(18px,3vw,36px);bottom:clamp(28px,6vh,64px);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);opacity:0;transition:opacity .45s;display:flex;align-items:center;gap:10px}
 #pullHint.on{opacity:1}
 @media(max-width:600px){#pullHint{bottom:auto;top:66px;right:18px}}
@@ -118,33 +118,37 @@ footer{margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap
 #intro>*{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .ready #intro>*{opacity:1;transform:none}
 .ready #intro h1{transition-delay:.15s}.ready #intro .sub{transition-delay:.45s}.ready #intro .hint{transition-delay:.75s}
-/* Telltale demo */
-#demo{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:18px;background:rgba(5,4,6,.62);backdrop-filter:blur(3px)}
-.demo-open #demo{display:grid}
-#demo .box{width:min(600px,100%);max-height:calc(100vh - 36px);overflow:auto;border:1px solid rgba(255,90,60,.45);border-radius:22px;background:rgba(18,9,12,.94);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,90,60,.12);padding:clamp(20px,3vw,30px)}
-#demo .hd{display:flex;justify-content:space-between;align-items:start;gap:16px}
-#demo h3{font:400 38px/1 var(--serif)}
-#demo .hd p{color:var(--soft);font-size:14px;margin-top:8px;line-height:1.5}
-#demo .x{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;flex:none;font-size:18px;color:var(--soft)}
-#demo .x:hover{color:var(--ink);border-color:var(--ink)}
-#demo .samples{display:grid;gap:8px;margin-top:20px}
-#demo .samples button{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--soft)}
-#demo .samples button small{display:block;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
-#demo .samples button[aria-pressed=true]{border-color:#ff5a3c;color:var(--ink);background:rgba(255,90,60,.08)}
-#demo .go{margin-top:16px;width:100%;justify-content:center}
-#demo .out{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;line-height:1.55}
-#demo .reading{font:500 12px var(--mono);letter-spacing:.1em;color:var(--faint)}
-#demo .verdict{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:14px}
-#demo .bad{background:rgba(255,90,60,.16);color:#ff9a80}
-#demo .ok{background:rgba(47,191,143,.16);color:#7fe0bd}
-#demo blockquote{margin:14px 0;padding:12px 14px;border-left:2px solid var(--line);color:var(--soft);background:rgba(255,255,255,.025);border-radius:0 12px 12px 0}
-#demo mark{background:rgba(255,179,71,.22);color:#ffd39a;border-radius:4px;padding:0 3px}
-#demo ul{padding-left:18px;color:var(--soft)}
-#demo li+li{margin-top:6px}
-#demo li b{color:var(--ink);font-weight:500}
-#demo .help{margin-top:12px;color:var(--soft)}
-#demo .note{margin-top:16px;font-size:12px;color:var(--faint)}
-#demo .note a{color:var(--ink)}
+/* pop-ups: the Telltale demo and "How I built it" */
+.dlg{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:18px;background:rgba(5,4,6,.62);backdrop-filter:blur(3px)}
+.dlg.open{display:grid}
+.dlg .box{width:min(600px,100%);max-height:calc(100vh - 36px);overflow:auto;border:1px solid rgba(255,90,60,.45);border-radius:22px;background:rgba(18,9,12,.94);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,90,60,.12);padding:clamp(20px,3vw,30px)}
+.dlg .hd{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dlg h3{font:400 38px/1 var(--serif)}
+.dlg .hd p{color:var(--soft);font-size:14px;margin-top:8px;line-height:1.5}
+.dlg .x{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;flex:none;font-size:18px;color:var(--soft)}
+.dlg .x:hover{color:var(--ink);border-color:var(--ink)}
+.dlg .samples{display:grid;gap:8px;margin-top:20px}
+.dlg .samples button{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--soft)}
+.dlg .samples button small{display:block;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.dlg .samples button[aria-pressed=true]{border-color:#ff5a3c;color:var(--ink);background:rgba(255,90,60,.08)}
+.dlg .go{margin-top:16px;width:100%;justify-content:center}
+.dlg .out{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;line-height:1.55}
+.dlg .reading{font:500 12px var(--mono);letter-spacing:.1em;color:var(--faint)}
+.dlg .verdict{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:14px}
+.dlg .bad{background:rgba(255,90,60,.16);color:#ff9a80}
+.dlg .ok{background:rgba(47,191,143,.16);color:#7fe0bd}
+.dlg blockquote{margin:14px 0;padding:12px 14px;border-left:2px solid var(--line);color:var(--soft);background:rgba(255,255,255,.025);border-radius:0 12px 12px 0}
+.dlg mark{background:rgba(255,179,71,.22);color:#ffd39a;border-radius:4px;padding:0 3px}
+.dlg ul{padding-left:18px;color:var(--soft)}
+.dlg li+li{margin-top:6px}
+.dlg li b{color:var(--ink);font-weight:500}
+.dlg .help{margin-top:12px;color:var(--soft)}
+.dlg .note{margin-top:16px;font-size:12px;color:var(--faint)}
+.dlg .note a{color:var(--ink)}
+.dlg dl{margin-top:20px;display:grid;gap:18px}
+.dlg dt{font-weight:500;font-size:15px}
+.dlg dd{margin:5px 0 0;color:var(--soft);font-size:15px;line-height:1.6}
+#build .box{border-color:rgba(255,176,32,.4);background:rgba(17,13,8,.95);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,176,32,.1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro>*{opacity:1;transform:none}}
 #loader{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);transition:opacity .6s}
 #loader span{font:500 13px var(--mono);letter-spacing:.28em;color:var(--faint)}
@@ -165,19 +169,19 @@ footer{margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap
 <section class="ui" id="intro" aria-label="Introduction">
   <p class="k">Machine learning &amp; AI</p>
   <h1>VIC<em>STEIN</em></h1>
-  <p class="sub">I build AI tools that turn confusing things into clear answers. Mathematics graduate, University of Nigeria, Nsukka.</p>
+  <p class="sub">I build AI tools for things that confuse people, from scam texts to noisy generators. I studied mathematics at the University of Nigeria, Nsukka.</p>
   <span class="hint"><i></i>Scroll to step inside</span>
 </section>
 
-<div class="ui" id="mid" aria-hidden="true"><h2>Every screen is a <em>real</em> project.</h2><p>Live, working and built from scratch. Keep scrolling to step inside.</p></div>
+<div class="ui" id="mid" aria-hidden="true"><h2>Every screen is a <em>real</em> project.</h2><p>I built each one from scratch, and you can use them all today. Keep scrolling to go in.</p></div>
 
 <section class="ui" id="proj" aria-live="polite" aria-label="Selected project">
-  <p class="n"><b id="pn">01</b> / 04<span id="pcat"></span></p>
+  <p class="n"><b id="pn">01</b> / <span id="pmax"></span><span id="pcat"></span></p>
   <h2 id="pt"></h2>
   <p class="one" id="po"></p>
   <p class="what" id="pw"></p>
   <div class="tags" id="pg"></div>
-  <div class="acts"><a class="btn pri" id="pl" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a><button class="btn" id="demoBtn" hidden>Try a demo</button><a class="btn" id="pc" target="_blank" rel="noopener">View code</a></div>
+  <div class="acts"><a class="btn pri" id="pl" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a><button class="btn" id="demoBtn" hidden>Try a demo</button><button class="btn" id="buildBtn" hidden>How I built it</button><a class="btn" id="pc" target="_blank" rel="noopener">View code</a></div>
 </section>
 
 <nav class="ui" id="list" aria-label="Projects"></nav>
@@ -195,45 +199,57 @@ footer{margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap
     <h2 id="aboutH">A mathematician who builds with <em>AI</em>.</h2>
     <div class="cols">
       <div>
-        <p>I'm <b>Vicstein</b>. I studied mathematics, and I now build with machine learning and AI. I like taking something confusing, like a scam text, a 40-page PDF or a health risk, and turning it into a clear answer people can act on.</p>
-        <p>Each project here started with a real problem. Sometimes I train the model myself, like the logistic regression behind the diabetes screener. Sometimes I connect large language models, like the AI tutor in Study Buddy. Then I design the page so anyone can use it, with no jargon and nothing to install.</p>
-        <p>Mathematics taught me to ask how sure a model really is. That's why my projects show their reasoning, explain their limits and say plainly when they might be wrong.</p>
+        <p>I'm <b>Vicstein</b>. I studied mathematics, and now I build with machine learning and AI. I pick things people struggle with, like a scam text, a 40-page PDF, a health risk or a generator that sounds wrong, and build something that helps them decide what to do.</p>
+        <p>Every project here started with a real problem. For some I train the model myself, like the logistic regression in the diabetes screener and the sound model in GenScope. For others I use large language models, like the AI tutor in Study Buddy. I write the pages in plain words so anyone can use them, and there's nothing to install.</p>
+        <p>Mathematics taught me to ask how sure a model really is. So my projects show how they reached an answer, and they tell you their limits and when they might be wrong.</p>
       </div>
       <div class="card">
         <div class="edu"><h3>Education</h3><b>B.Sc. Mathematics</b><span>University of Nigeria, Nsukka</span><span class="hon">Second Class Upper</span></div>
-        <div><h3>Works with</h3><div class="skills"><span>Python</span><span>scikit-learn</span><span>pandas</span><span>Streamlit</span><span>Claude API</span><span>Groq &amp; Gemini</span><span>JavaScript</span><span>C</span><span>Supabase</span><span>Vercel</span></div></div>
+        <div><h3>Works with</h3><div class="skills"><span>Python</span><span>scikit-learn</span><span>PyTorch</span><span>pandas</span><span>Streamlit</span><span>Claude API</span><span>Groq &amp; Gemini</span><span>JavaScript</span><span>C</span><span>Supabase</span><span>Vercel</span></div></div>
       </div>
     </div>
     <div id="contact">
-      <div><p class="k2">Contact</p><h2>Let's build something clear.</h2></div>
+      <div><p class="k2">Contact</p><h2>Have a project in mind? Email me.</h2></div>
       <div class="acts"><a class="btn pri" href="mailto:victorokafor15555@gmail.com">victorokafor15555@gmail.com</a><a class="btn" href="https://github.com/Dev-vic-frontend" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
     </div>
     <footer><span>© 2026 VICSTEIN</span><span>Built with Three.js</span></footer>
   </div>
 </section>
 
-<div id="demo" role="dialog" aria-modal="true" aria-labelledby="demoH">
+<div class="dlg" id="build" role="dialog" aria-modal="true" aria-labelledby="buildH">
+  <div class="box">
+    <div class="hd"><h3 id="buildH"></h3><button class="x" id="buildX" aria-label="Close">×</button></div>
+    <dl id="buildD"></dl>
+  </div>
+</div>
+
+<div class="dlg" id="demo" role="dialog" aria-modal="true" aria-labelledby="demoH">
   <div class="box">
     <div class="hd"><div><h3 id="demoH">Try Telltale</h3><p>Pick a message and see how Telltale reads it.</p></div><button class="x" id="demoX" aria-label="Close demo">×</button></div>
     <div class="samples" id="demoS"></div>
     <button class="btn pri go" id="demoGo">Check this message</button>
     <div class="out" id="demoOut" aria-live="polite" hidden></div>
-    <p class="note">Demo with three sample messages and their results, so it works instantly. <a href="https://telltale-zeta.vercel.app" target="_blank" rel="noopener">Check your own message on the live site ↗</a></p>
+    <p class="note">These are sample messages with saved results, so you get an answer straight away. <a href="https://telltale-zeta.vercel.app" target="_blank" rel="noopener">Check your own message on the live site ↗</a></p>
   </div>
 </div>
 
 <script>
 /* projects: kept outside the 3D module so the fallback works without WebGL */
 window.PROJECTS=[
- {id:'telltale',pageH:2542,name:'Telltale',one:'Spot the scam before you reply.',what:'Paste a suspicious text, WhatsApp or email, or upload a screenshot. Telltale highlights the exact words that give it away, checks how new any website is, and shows who to call in 31 countries.',tags:['LLM analysis','Groq · Gemini','Domain lookups','Vercel'],live:'https://telltale-zeta.vercel.app',code:'https://github.com/Dev-vic-frontend/telltale',color:'#ff5a3c',cat:'Trust & safety',mood:['#2a0b12','#ffb347'],demo:true,imgs:['telltale-0','telltale-1','telltale-2','telltale-3','telltale-4','telltale-m']},
- {id:'studybuddy',pageH:3453,name:'Study Buddy',one:'Any PDF, turned into a study plan.',what:'Upload your notes and get a summary, flashcards, a practice quiz and an AI tutor that explains every chapter in plain language.',tags:['Claude API','AI tutor','Supabase','JavaScript'],live:'https://study-buddy-nu-rose.vercel.app',code:'https://github.com/Dev-vic-frontend/study-buddy',color:'#e9c77b',cat:'Education',mood:['#0d1a34','#b9cfa4'],imgs:['studybuddy-0','studybuddy-1','studybuddy-2','studybuddy-3','studybuddy-4','studybuddy-m']},
- {id:'diabetes',pageH:1196,name:'Diabetes Risk',one:'A screening model that shows its working.',what:'A logistic regression trained on the Pima dataset (ROC-AUC 0.84). It runs privately in your browser and explains which measurements pushed the score up or down. Educational, not a diagnosis.',tags:['scikit-learn','Logistic regression','Explainable ML','Streamlit'],live:'https://diabetes-risk-screening.vercel.app',code:'https://github.com/Dev-vic-frontend/diabetes-risk-screening',color:'#3fd0e0',cat:'Machine learning',mood:['#251029','#3fd0e0'],imgs:['diabetes-0','diabetes-1','diabetes-2','diabetes-m']},
- {id:'waiting',pageH:754,name:'Waiting Room',one:'Break safety-critical code before it breaks.',what:'Write QNX 8.0 code in your browser, then crash it at every step and watch what happens, before it can hurt someone.',tags:['C','QNX 8.0','Real-time systems','In-browser'],live:'https://dev-vic-frontend.github.io/waiting-room/',code:'https://github.com/Dev-vic-frontend/waiting-room',color:'#39e58c',cat:'Systems engineering',mood:['#0e1412','#4f8cff'],imgs:['waiting-0','waiting-1','waiting-m']}
+ {id:'telltale',pageH:2542,name:'Telltale',one:'Spot the scam before you reply.',what:'Paste a suspicious text, WhatsApp message or email, or upload a screenshot. Telltale highlights the exact words that give it away and checks how new any website in it is. If you need to report it, it shows you who to call in 31 countries.',tags:['LLM analysis','Groq · Gemini','Domain lookups','Vercel'],live:'https://telltale-zeta.vercel.app',code:'https://github.com/Dev-vic-frontend/telltale',color:'#ff5a3c',cat:'Trust & safety',mood:['#2a0b12','#ffb347'],demo:true,imgs:['telltale-0','telltale-1','telltale-2','telltale-3','telltale-4','telltale-m']},
+ {id:'studybuddy',pageH:3453,name:'Study Buddy',one:'Turn any PDF into a study plan.',what:'Upload your notes and you get a summary, flashcards and a practice quiz. There is also an AI tutor that explains every chapter in plain language.',tags:['Claude API','AI tutor','Supabase','JavaScript'],live:'https://study-buddy-nu-rose.vercel.app',code:'https://github.com/Dev-vic-frontend/study-buddy',color:'#e9c77b',cat:'Education',mood:['#0d1a34','#b9cfa4'],imgs:['studybuddy-0','studybuddy-1','studybuddy-2','studybuddy-3','studybuddy-4','studybuddy-m']},
+ {id:'diabetes',pageH:1196,name:'Diabetes Risk',one:'A screening model that shows its working.',what:'I trained a logistic regression on the Pima dataset (ROC-AUC 0.84). It runs in your browser, so your numbers stay private, and it shows which measurements pushed your score up or down. Use it to learn. It can’t diagnose you.',tags:['scikit-learn','Logistic regression','Explainable ML','Streamlit'],live:'https://diabetes-risk-screening.vercel.app',code:'https://github.com/Dev-vic-frontend/diabetes-risk-screening',color:'#3fd0e0',cat:'Machine learning',mood:['#251029','#3fd0e0'],imgs:['diabetes-0','diabetes-1','diabetes-2','diabetes-m']},
+ {id:'waiting',pageH:754,name:'Waiting Room',one:'Crash safety-critical code before it can hurt someone.',what:'Write QNX 8.0 code in your browser, then crash it at every step and watch what happens.',tags:['C','QNX 8.0','Real-time systems','In-browser'],live:'https://dev-vic-frontend.github.io/waiting-room/',code:'https://github.com/Dev-vic-frontend/waiting-room',color:'#39e58c',cat:'Systems engineering',mood:['#0e1412','#4f8cff'],imgs:['waiting-0','waiting-1','waiting-m']},
+ {id:'genscope',pageH:3121,name:'GenScope',one:'Hear what’s wrong with your generator.',what:'Hold your phone near a small petrol generator. GenScope listens for misfires, surging and knocking, then gives you repair steps. It’s a beta: in 800 simulated tests it gave an answer 70% of the time, and 99.3% of those answers were right. Testing on real generators has only just started.',tags:['PyTorch','Sound analysis','ONNX in the browser','Three.js'],live:'https://genscope-six.vercel.app',color:'#ffb020',cat:'Machine learning · beta',mood:['#1f1608','#ff8a3c'],imgs:['genscope-0','genscope-1','genscope-m'],
+  build:[['The problem','When a generator starts to sound wrong, it’s hard to tell how serious it is. I wanted your phone to give you a first answer, plus a job card to show the mechanic.'],
+   ['What went wrong first','I couldn’t find a public set of labelled generator faults, so I wrote a simulator and trained a small neural network on its sounds. It scored 99.5% on clean simulated sound. Then I made the engines drift the way real ones do. The score fell to 91.4%, and it said 33 of 200 healthy engines were knocking.'],
+   ['How I fixed it','I retrained the network on engines that drift and had it judge only misfires and knocking. Surging now comes from measuring how much the speed changes. A second model weighs the whole 30-second test before GenScope names a fault, and it skips most moments when a car or voices drown out the engine.'],
+   ['What it can’t do yet','I’ve tried it on only two real generators. On a healthy one it said “I couldn’t tell” in about half the runs. Next I need recordings of real faults that a mechanic has confirmed.']]}
 ];
 (function(){
  const ok=(()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
  window.showFlat=function(){document.documentElement.classList.add('noGL');document.getElementById('loader').classList.add('done');
-  document.getElementById('flatGrid').innerHTML=PROJECTS.map(p=>'<article><img src="img/'+p.imgs[0]+'.jpg" alt="'+p.name+' screenshot" loading="lazy"><div><h3>'+p.name+'</h3><p>'+p.what+'</p><div class="acts"><a class="btn pri" href="'+p.live+'" target="_blank" rel="noopener">Visit live site ↗</a>'+(p.demo?'<button class="btn" onclick="openDemo()">Try a demo</button>':'')+'<a class="btn" href="'+p.code+'" target="_blank" rel="noopener">View code</a></div></div></article>').join('');};
+  document.getElementById('flatGrid').innerHTML=PROJECTS.map(p=>'<article><img src="img/'+p.imgs[0]+'.jpg" alt="'+p.name+' screenshot" loading="lazy"><div><h3>'+p.name+'</h3><p>'+p.what+'</p><div class="acts"><a class="btn pri" href="'+p.live+'" target="_blank" rel="noopener">Visit live site ↗</a>'+(p.demo?'<button class="btn" onclick="openDemo()">Try a demo</button>':'')+(p.build?'<button class="btn" onclick="openBuild(\''+p.id+'\')">How I built it</button>':'')+(p.code?'<a class="btn" href="'+p.code+'" target="_blank" rel="noopener">View code</a>':'')+'</div></div></article>').join('');};
  if(!ok)showFlat();
  window.HAS_GL=ok;
 })();
@@ -264,18 +280,24 @@ window.PROJECTS=[
    out.innerHTML='<span class="verdict '+(s.bad?'bad':'ok')+'">'+(s.bad?'⚠ ':'✓ ')+s.verdict+'</span><blockquote>'+t+'</blockquote><ul>'+s.why.map(w=>'<li><b>'+w[0]+':</b> '+w[1]+'</li>').join('')+'</ul><p class="help">'+s.help+'</p>';},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100);
  });
  let back=null;
- window.openDemo=()=>{back=document.activeElement;document.body.classList.add('demo-open');sb.querySelector('button').focus()};
- const close=()=>{document.body.classList.remove('demo-open');if(back)back.focus()};
- $('demoX').addEventListener('click',close);
- $('demo').addEventListener('click',e=>{if(e.target.id==='demo')close()});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('demo-open'))close()});
+ const show=(id,first)=>{back=document.activeElement;document.body.classList.add('demo-open');$(id).classList.add('open');first.focus()};
+ const close=()=>{document.body.classList.remove('demo-open');document.querySelectorAll('.dlg').forEach(d=>d.classList.remove('open'));if(back)back.focus()};
+ window.openDemo=()=>show('demo',sb.querySelector('button'));
+ window.openBuild=id=>{const p=PROJECTS.find(p=>p.id===id);$('buildH').textContent='How I built '+p.name;
+  $('buildD').innerHTML=p.build.map(b=>'<div><dt>'+b[0]+'</dt><dd>'+b[1]+'</dd></div>').join('');show('build',$('buildX'));$('build').firstElementChild.scrollTop=0};
+ $('pmax').textContent=String(PROJECTS.length).padStart(2,'0');
+ $('demoX').addEventListener('click',close);$('buildX').addEventListener('click',close);
+ document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)close()}));
+ addEventListener('keydown',e=>{if(!document.body.classList.contains('demo-open'))return;
+  if(e.key==='Escape')close();
+  if(e.key==='Tab'){const f=[...document.querySelectorAll('.dlg.open button,.dlg.open a')],n=f.indexOf(document.activeElement);if(e.shiftKey&&n<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&n===f.length-1){e.preventDefault();f[0].focus()}}});
  $('demoBtn').addEventListener('click',()=>openDemo());
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 if(!window.HAS_GL) throw 0;
-import('./scene.js?v=4').catch(e=>{console.error(e);showFlat()});
+import('./scene.js?v=5').catch(e=>{console.error(e);showFlat()});
 </script>
 </body>
 </html>

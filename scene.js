@@ -30,7 +30,7 @@ const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .1, 200
 /* each project's colour mood */
 const MOOD = P.map(p => ({ accent: new THREE.Color(p.color), dark: new THREE.Color(p.mood[0]), glow: new THREE.Color(p.mood[1]) }));
 
-/* ---------- loading: only the 4 website pages hold the loader; the rest streams in after ---------- */
+/* ---------- loading: only the website pages hold the loader; the rest streams in after ---------- */
 const manager = new THREE.LoadingManager();
 let loaded = false, shownAt = 0;
 const finish = () => { if (loaded) return; loaded = true; shownAt = performance.now(); $('loader').classList.add('done'); document.body.classList.add('ready'); };
@@ -77,7 +77,7 @@ function screenMat(k, map, kind) {
 const VARIANTS = 4;
 const PAGEMAT = P.map((p, k) => Array.from({ length: VARIANTS }, (_, v) => screenMat(k, scrollingTex(k, v / VARIANTS + k * .13), 'page')));
 /* stills and phone views load after the first frame */
-const STILL_IDS = { telltale: ['1', '2'], studybuddy: ['1', '3'], diabetes: ['0', '1'], waiting: ['0', '1'] };
+const STILL_IDS = { telltale: ['1', '2'], studybuddy: ['1', '3'], diabetes: ['0', '1'], waiting: ['0', '1'], genscope: ['0', '1'] };
 const STILLMAT = P.map((p, k) => STILL_IDS[p.id].flatMap((s, j) => {
   const src = prep(tlLate.load(`img/${p.id}-${s}.jpg`));
   return [0, 1].map(v => screenMat(k, panTex(src, j * .37 + v * .5 + k * .11), 'still'));
@@ -86,7 +86,7 @@ const PHONEMAT = P.map((p, k) => {
   const src = prep(tlLate.load(`img/${p.id}-m.jpg`));
   return [0, 1].map(v => { const t = src.clone(); t.repeat.set(1, .55); scrollers.push({ t, range: .45, phase: v * .5 + k * .2, period: 11 }); return screenMat(k, t, 'phone'); });
 });
-/* light panels: abstract colour fields in the project's mood, so four mostly-white sites still make a rich wall */
+/* light panels: abstract colour fields in the project's mood, so mostly-white sites still make a rich wall */
 const PANELMAT = P.map((p, k) => [0, 1].map(v => screenMat(k, canvasTex(256, 160, (g, w, h) => {
   const d = '#' + MOOD[k].dark.getHexString(), gl = '#' + MOOD[k].glow.getHexString(), ac = p.color;
   g.fillStyle = d; g.fillRect(0, 0, w, h);
@@ -311,7 +311,7 @@ function turnBone(bone, axis, angle) {
 }
 
 /* where the person stands for each project */
-const STAND = mobile ? [-.5, -.15, .15, .5] : [-1.3, -.45, .45, 1.3];
+const SPAN = mobile ? .5 : 1.3, STAND = P.map((p, k) => SPAN * (2 * k / (P.length - 1) - 1));
 const fig = { x: 0, targetX: 0, yaw: Math.PI, walk: 0, still: 0, point: 0, lookYaw: 0, lookPitch: 0 };
 
 /* ---------- sound: off until the visitor turns it on ---------- */
@@ -368,6 +368,7 @@ let pS = progress(), active = -1, snap = false;
 $('list').innerHTML = P.map((p, k) => `<button data-k="${k}" aria-current="false">${p.name}<i></i></button>`).join('');
 $('list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goProject(+b.dataset.k); });
 document.querySelector('[data-go=work]').addEventListener('click', e => { e.preventDefault(); goProject(0); });
+$('buildBtn').addEventListener('click', () => openBuild(P[active].id));
 $('home').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 const shade = document.createElement('div');
 shade.style.cssText = 'position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(75deg,rgba(5,6,10,.9) 0%,rgba(5,6,10,.62) 40%,rgba(5,6,10,0) 72%)';
@@ -388,8 +389,9 @@ function setActive(k, now) {
     $('pcat').textContent = p.cat;
     $('pt').textContent = p.name; $('po').textContent = p.one; $('pw').textContent = p.what;
     $('pg').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
-    $('pl').href = p.live; $('pc').href = p.code;
+    $('pl').href = p.live; $('pc').hidden = !p.code; if (p.code) $('pc').href = p.code;
     $('demoBtn').hidden = !p.demo;
+    $('buildBtn').hidden = !p.build;
     pr.style.opacity = '';
   }, first ? 0 : 200);
   document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.k === k)));
@@ -500,7 +502,7 @@ function frame(now) {
   /* which project, and the wall turning to bring its screens round */
   const k = clamp(Math.floor((pS - T_HALL) / SEG), 0, P.length - 1);
   setActive(k, now);
-  wall.rotation.y += wrap(-SECTOR(k) - wall.rotation.y) * Math.min(1, dt * (reduce ? 60 : 2.2));
+  wall.rotation.y += wrap(SECTOR(k) - wall.rotation.y) * Math.min(1, dt * (reduce ? 60 : 2.2));
 
   /* colour mood: walls, light and floor spill drift to the active project */
   const mk = Math.min(1, dt * 2.2);
